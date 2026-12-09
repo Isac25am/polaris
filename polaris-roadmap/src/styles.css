@@ -1,0 +1,166 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Avança — Design System "Sereno Acadêmico"
+ * Paleta calma azul/verde/branco para reduzir ansiedade de estudo.
+ * Todas as cores em oklch. Tokens semânticos em @theme inline → utilities.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand-specific */
+  --color-deep-blue: var(--deep-blue);
+  --color-soft-blue: var(--soft-blue);
+  --color-forest: var(--forest);
+  --color-mint: var(--mint);
+  --color-warm-amber: var(--warm-amber);
+  --color-warm-amber-soft: var(--warm-amber-soft);
+  --color-surface: var(--surface);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Page surfaces */
+  --background: oklch(0.985 0.005 240);    /* #f8fafc-ish */
+  --foreground: oklch(0.28 0.04 250);      /* slate-800-ish */
+  --surface: oklch(1 0 0);                  /* pure white cards */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.04 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.04 250);
+
+  /* Brand */
+  --deep-blue: oklch(0.48 0.13 240);       /* ~#0369a1 */
+  --soft-blue: oklch(0.95 0.04 230);       /* ~#e0f2fe */
+  --forest: oklch(0.62 0.13 160);          /* ~#059669 */
+  --mint: oklch(0.97 0.04 160);            /* ~#ecfdf5 */
+  --warm-amber: oklch(0.74 0.16 70);
+  --warm-amber-soft: oklch(0.97 0.04 80);
+
+  --primary: oklch(0.48 0.13 240);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.02 230);
+  --secondary-foreground: oklch(0.28 0.04 250);
+  --muted: oklch(0.96 0.01 240);
+  --muted-foreground: oklch(0.5 0.03 250);
+  --accent: oklch(0.95 0.04 160);
+  --accent-foreground: oklch(0.35 0.1 160);
+  --destructive: oklch(0.58 0.21 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.93 0.01 240);
+  --border-subtle: oklch(0.95 0.008 240);
+  --input: oklch(0.93 0.01 240);
+  --ring: oklch(0.48 0.13 240);
+
+  --chart-1: oklch(0.48 0.13 240);
+  --chart-2: oklch(0.62 0.13 160);
+  --chart-3: oklch(0.74 0.16 70);
+  --chart-4: oklch(0.55 0.18 300);
+  --chart-5: oklch(0.6 0.16 20);
+
+  --sidebar: oklch(0.99 0.003 240);
+  --sidebar-foreground: oklch(0.28 0.04 250);
+  --sidebar-primary: oklch(0.48 0.13 240);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.96 0.01 240);
+  --sidebar-accent-foreground: oklch(0.28 0.04 250);
+  --sidebar-border: oklch(0.93 0.01 240);
+  --sidebar-ring: oklch(0.48 0.13 240);
+}
+
+.dark {
+  --background: oklch(0.16 0.03 250);
+  --foreground: oklch(0.97 0.01 240);
+  --surface: oklch(0.22 0.03 250);
+  --card: oklch(0.22 0.03 250);
+  --card-foreground: oklch(0.97 0.01 240);
+  --popover: oklch(0.22 0.03 250);
+  --popover-foreground: oklch(0.97 0.01 240);
+  --primary: oklch(0.7 0.13 230);
+  --primary-foreground: oklch(0.18 0.04 250);
+  --secondary: oklch(0.28 0.04 250);
+  --secondary-foreground: oklch(0.97 0.01 240);
+  --muted: oklch(0.28 0.04 250);
+  --muted-foreground: oklch(0.72 0.03 240);
+  --accent: oklch(0.32 0.05 160);
+  --accent-foreground: oklch(0.97 0.01 240);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.97 0.01 240);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: oklch(0.7 0.13 230);
+  --border-subtle: oklch(1 0 0 / 0.06);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Markdown prose styles for generated lessons / apostilas */
+.prose-avanca {
+  color: var(--color-foreground);
+  line-height: 1.7;
+}
+.prose-avanca h1 { font-size: 1.5rem; font-weight: 700; margin: 1.25rem 0 0.75rem; color: var(--color-deep-blue); }
+.prose-avanca h2 { font-size: 1.25rem; font-weight: 700; margin: 1.25rem 0 0.5rem; color: var(--color-deep-blue); }
+.prose-avanca h3 { font-size: 1.05rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+.prose-avanca p { margin: 0.5rem 0; }
+.prose-avanca ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+.prose-avanca ol { list-style: decimal; padding-left: 1.25rem; margin: 0.5rem 0; }
+.prose-avanca li { margin: 0.25rem 0; }
+.prose-avanca strong { font-weight: 700; color: var(--color-deep-blue); }
+.prose-avanca code { background: var(--color-muted); padding: 0.1rem 0.3rem; border-radius: 0.25rem; font-size: 0.9em; }
+.prose-avanca pre { background: var(--color-muted); padding: 0.75rem; border-radius: 0.5rem; overflow-x: auto; margin: 0.75rem 0; }
+.prose-avanca blockquote { border-left: 4px solid var(--color-forest); padding-left: 0.75rem; color: var(--color-muted-foreground); margin: 0.75rem 0; }
+.prose-avanca hr { border-color: var(--color-border-subtle); margin: 1.25rem 0; }
+.prose-avanca table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.prose-avanca th, .prose-avanca td { border: 1px solid var(--color-border); padding: 0.5rem; text-align: left; }
+.prose-avanca th { background: var(--color-muted); }
